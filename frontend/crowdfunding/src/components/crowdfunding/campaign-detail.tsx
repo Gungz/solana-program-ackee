@@ -1,5 +1,3 @@
-'use client'
-
 import { useState, useEffect } from 'react'
 import { useWalletUi } from '@wallet-ui/react'
 import { Button } from '@/components/ui/button'
@@ -28,6 +26,8 @@ export function CampaignDetail({ campaignAddress }: CampaignDetailProps) {
 
   useEffect(() => {
     const fetchCampaign = async () => {
+      const sleep = (ms: number | undefined) => new Promise(r => setTimeout(r, ms))
+      await sleep(1000) // Simulate loading delay
       try {
         const campaign = await client.getCampaign(walletClient, campaignAddress)
         //console.log(campaign)

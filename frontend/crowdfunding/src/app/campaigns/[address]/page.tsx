@@ -1,3 +1,4 @@
+'use client'
 import { CampaignDetail } from '@/components/crowdfunding/campaign-detail'
 
 interface CampaignDetailPageProps {

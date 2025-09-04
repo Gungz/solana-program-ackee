@@ -21,8 +21,10 @@ export class CrowdfundingClient {
     targetAmount: bigint,
     client: SolanaClient
   ) {
-    const campaignPDAAndBump = await this.connection.getPDAAndBump(CROWDFUNDING_PROGRAM_ADDRESS, ["campaign", creator.address, title]);
-    const campaign = campaignPDAAndBump.pda;
+    console.log('Bump PDA and derive address for campaign...')
+    const campaignPDAAndBump = await this.connection.getPDAAndBump(CROWDFUNDING_PROGRAM_ADDRESS, ["campaign", creator.address, title])
+    const campaign = campaignPDAAndBump.pda
+    console.log('Create instruction')
     const instruction = getCreateCampaignInstruction(
       {
         creator,
@@ -32,6 +34,7 @@ export class CrowdfundingClient {
         campaign
       }
     )
+    console.log('Process transaction')
     await processTransaction(creator, client, [instruction])
   }
 

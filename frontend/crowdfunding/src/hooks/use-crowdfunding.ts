@@ -1,5 +1,3 @@
-'use client'
-
 import { useMemo } from 'react'
 import { useWalletUi } from '@wallet-ui/react'
 import { CrowdfundingClient } from '@/lib/crowdfunding-client'

@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 import { useWalletUi } from '@wallet-ui/react'
 import { Button } from '@/components/ui/button'
@@ -58,7 +56,7 @@ export function ContributeForm({ campaignAddress }: ContributeFormProps) {
       const targetAmount = BigInt(Math.floor(parseFloat(amount) * 1e9)) // Convert SOL to lamports
       await client.contribute(campaignAddress as Address, signer, targetAmount, walletClient)
       console.log('Contributing:', amount, 'SOL to campaign:', campaignAddress)
-      router.push(`/campaigns/${campaignAddress}`)
+      router.push(`/campaigns/${campaignAddress}?contributed=true`)
       router.refresh();
     } catch (error) {
       console.error('Error contributing:', error)

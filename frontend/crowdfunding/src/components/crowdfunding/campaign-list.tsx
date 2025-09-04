@@ -1,5 +1,3 @@
-'use client'
-
 import { useState, useEffect } from 'react'
 import { useWalletUi } from '@wallet-ui/react'
 import { Button } from '@/components/ui/button'
@@ -18,6 +16,8 @@ export function CampaignList() {
 
   useEffect(() => {
     const fetchCampaigns = async () => {
+      const sleep = (ms: number | undefined) => new Promise(r => setTimeout(r, ms))
+      await sleep(1000) // Simulate loading delay
       try {
         const fetchedCampaigns = await client.getAllCampaigns()
         setCampaigns(fetchedCampaigns)
@@ -41,7 +41,7 @@ export function CampaignList() {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold">Campaigns</h1>
-        {publicKey && (<Link href="/campaigns/create">
+        {publicKey && (<Link href="/campaigns/create?new=true">
             <Button>Create Campaign</Button>
           </Link>
         )}

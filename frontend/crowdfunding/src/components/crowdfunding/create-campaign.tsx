@@ -1,17 +1,16 @@
-'use client'
-
 import { useState } from 'react'
 import { useWalletUi } from '@wallet-ui/react'
-import { useWalletUiSigner as walletUiSigner } from '../solana/use-wallet-ui-signer'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useCrowdfunding } from '@/hooks/use-crowdfunding'
+import { useWalletUiSigner } from '../solana/use-wallet-ui-signer'
 import { useRouter } from 'next/navigation'
 
 export function CreateCampaign() {
-  const walletClient = useWalletUi().client
   const publicKey = useWalletUi().account?.address
+  const walletClient = useWalletUi().client
+  const signer = useWalletUiSigner()
   const { client } = useCrowdfunding()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
@@ -22,13 +21,13 @@ export function CreateCampaign() {
   })
 
   const handleSubmit = async (e: React.FormEvent) => {
-    const signer = walletUiSigner()
     e.preventDefault()
     if (!publicKey) return
 
     setLoading(true)
     try {
       const targetAmount = BigInt(Math.floor(parseFloat(formData.targetAmount) * 1e9)) // Convert SOL to lamports
+      console.log('create campaign...')
       await client.createCampaign(
         signer,
         formData.title,
@@ -37,7 +36,8 @@ export function CreateCampaign() {
         walletClient
       )
       //console.log('Campaign creation  instruction:', instruction)
-      router.push('/campaigns')
+      //redirect('/campaigns')
+      router.push('/campaigns?new=true')
       router.refresh();
     } catch (error) {
       console.error('Error creating campaign:', error)

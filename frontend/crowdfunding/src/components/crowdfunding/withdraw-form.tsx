@@ -1,5 +1,3 @@
-'use client'
-
 import { useEffect, useState } from 'react'
 import { useWalletUi } from '@wallet-ui/react'
 import { Button } from '@/components/ui/button'
@@ -53,7 +51,7 @@ export function WithdrawForm({ campaignAddress }: WithdrawFormProps) {
     try {
       await client.withdraw(campaignAddress as Address, signer, walletClient)
       console.log('Withdrawing from campaign:', campaignAddress)
-      router.push(`/campaigns/${campaignAddress}`)
+      router.push(`/campaigns/${campaignAddress}?withdrawn=true`)
       router.refresh();
     } catch (error) {
       console.error('Error withdrawing:', error)

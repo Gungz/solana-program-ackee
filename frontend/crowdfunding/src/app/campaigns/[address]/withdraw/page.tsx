@@ -1,3 +1,4 @@
+'use client'
 import { WithdrawForm } from '@/components/crowdfunding/withdraw-form'
 
 interface WithdrawPageProps {
