@@ -1,7 +1,7 @@
 # Project Description
 
 **Deployed Frontend URL:** 
-https://crowdfunding-rose-three.vercel.app/campaigns
+https://crowdfunding-omega-topaz.vercel.app/campaigns
 
 **Solana Program ID:** 
 Devnet: 5PaKWoMn8ZrpyUyq7PMHS1h3CLDjzM2ttmKgvXWxKBjs
@@ -100,7 +100,7 @@ anchor test
 
 ### Additional Notes for Evaluators
 
-- After contributing or withdrawing, please refresh the page once more to see latest info reflected in campaign detail (still needs to work on it to auto-refresh properly)
+- After contributing or withdrawing or creating campaign, there's a delay of one second in useEffect to fetch latest data from blockchain, not sure if this is the proper way of doing it
 - The program uses lamports for internal calculations but the frontend displays amounts in SOL for better UX
 - Campaign PDAs are deterministic, allowing easy frontend integration without storing addresses
 - The withdraw function includes rent-exemption calculations to maintain account viability
